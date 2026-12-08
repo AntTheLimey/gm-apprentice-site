@@ -1,0 +1,69 @@
+---
+// One lightbox for a page of screenshots: any ShotPair image (a.zoom) or
+// Shot image (.shot-fig img) opens full size. Arrow keys step through them,
+// Escape or a click closes. Include once per page. It also widens the
+// content column on that page, so a pair of screenshots has room.
+---
+<dialog class="lightbox" aria-label="Screenshot, full size">
+  <button type="button" class="lb-close" aria-label="Close">×</button>
+  <button type="button" class="lb-prev" aria-label="Previous screenshot">‹</button>
+  <img alt="" />
+  <button type="button" class="lb-next" aria-label="Next screenshot">›</button>
+  <p class="lb-cap"></p>
+</dialog>
+
+<style>
+  :global(:root) { --sl-content-width: 62rem; }
+  :global(.shot-fig img) { cursor: zoom-in; }
+  .lightbox { padding: 0; border: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; }
+  .lightbox::backdrop { background: rgba(5, 10, 8, 0.92); }
+  .lightbox[open] { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) 3.5rem; grid-template-rows: minmax(0, 1fr) auto; align-items: center; }
+  .lightbox img { grid-column: 2; grid-row: 1; max-width: 100%; max-height: calc(100vh - 5rem); margin: auto; border-radius: 6px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+  .lb-cap { grid-column: 2; grid-row: 2; margin: .5rem auto 1rem; color: #d8d2c2; font-size: .9rem; text-align: center; max-width: 60rem; }
+  .lightbox button { background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; width: 2.75rem; height: 2.75rem; font-size: 1.6rem; line-height: 1; cursor: pointer; justify-self: center; }
+  .lightbox button:focus-visible { outline: 2px solid #e0b25a; outline-offset: 2px; }
+  .lb-prev { grid-column: 1; grid-row: 1; }
+  .lb-next { grid-column: 3; grid-row: 1; }
+  .lb-close { position: fixed; top: 1rem; right: 1rem; }
+</style>
+
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('dialog.lightbox');
+  if (dlg) {
+    const img = dlg.querySelector('img')!;
+    const cap = dlg.querySelector<HTMLElement>('.lb-cap')!;
+    const items = (): { src: string; alt: string }[] => {
+      const out: { src: string; alt: string }[] = [];
+      document.querySelectorAll<HTMLElement>('a.zoom, .shot-fig img').forEach((el) => {
+        if (el instanceof HTMLAnchorElement) out.push({ src: el.getAttribute('href') || '', alt: el.dataset.alt || '' });
+        else if (el instanceof HTMLImageElement) out.push({ src: el.getAttribute('src') || '', alt: el.alt });
+      });
+      return out;
+    };
+    let i = 0;
+    const show = (n: number) => {
+      const all = items();
+      if (!all.length) return;
+      i = (n + all.length) % all.length;
+      img.src = all[i].src; img.alt = all[i].alt; cap.textContent = all[i].alt;
+      if (!dlg.open) dlg.showModal();
+    };
+    const openFrom = (el: Element) => {
+      const src = el instanceof HTMLAnchorElement ? el.getAttribute('href') : (el as HTMLImageElement).getAttribute('src');
+      show(items().findIndex((x) => x.src === src));
+    };
+    document.addEventListener('click', (e) => {
+      const t = e.target as Element;
+      const hit = t.closest('a.zoom') || (t.matches('.shot-fig img') ? t : null);
+      if (hit) { e.preventDefault(); openFrom(hit); }
+    });
+    dlg.querySelector('.lb-prev')!.addEventListener('click', () => show(i - 1));
+    dlg.querySelector('.lb-next')!.addEventListener('click', () => show(i + 1));
+    dlg.querySelector('.lb-close')!.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target === img) dlg.close(); });
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') show(i + 1);
+      if (e.key === 'ArrowLeft') show(i - 1);
+    });
+  }
+</script>
