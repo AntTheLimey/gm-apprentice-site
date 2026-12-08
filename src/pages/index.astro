@@ -189,6 +189,17 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .loopback{margin-top:40px;text-align:center;font-family:var(--display);font-style:italic;font-size:1.25rem;color:var(--brass)}
 .note{margin-top:28px;color:var(--dim);font-size:.95rem;max-width:44rem}
 
+/* run sheet band: your side and their screen, the same moment */
+.rsheet{padding-block:96px 20px}
+.rsheet h2{font-size:clamp(2rem,3.6vw,2.9rem);max-width:22em}
+.rsheet .sub{color:var(--dim);margin-top:12px;max-width:44rem}
+.rspair{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;margin-top:44px;align-items:center}
+.rspair figure{margin:0}
+.rspair a{display:block;border-radius:10px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08)}
+.rspair img{display:block;width:100%;height:auto}
+.rspair figcaption{margin-top:12px;color:var(--dim);font-size:.9rem;text-align:center}
+.rsheet .more{margin-top:32px;text-align:center}.rsheet .more a{color:var(--brass);font-weight:700}
+@media (max-width:720px){.rspair{grid-template-columns:none;gap:18px}}
 /* character sheets band: three real sheets, side by side, none hiding another */
 .sheets{padding-block:96px 20px}
 .sheets h2{font-size:clamp(2rem,3.6vw,2.9rem);max-width:22em}
@@ -268,7 +279,7 @@ footer a{color:var(--dim)}
 <header class="wrap top">
   <a class="brand" href="/"><img src="/brand/logo-horizontal-dark.svg" alt="GM-Apprentice" width="200" height="44"></a>
   <nav aria-label="Site">
-    <a href="/tutorials/">Tutorials</a><a href="/sheets/">Sheets</a><a href="/gallery/">Gallery</a><a href="/blog/">Blog</a><a href="https://github.com/AntTheLimey/gm-apprentice">GitHub</a>
+    <a href="/tutorials/">Tutorials</a><a href="/run-sheet/">Run sheet</a><a href="/sheets/">Sheets</a><a href="/gallery/">Gallery</a><a href="/blog/">Blog</a><a href="https://github.com/AntTheLimey/gm-apprentice">GitHub</a>
   </nav>
 </header>
 
@@ -431,6 +442,16 @@ footer a{color:var(--dim)}
       <p class="cap"><b>A player's sheet, on their phone.</b> A hit lands, they tap minus, and the party roster on your screen keeps up. <a class="how" href="/sheets/#at-the-table">At the table</a></p>
     </div>
   </div>
+</section>
+
+<section id="run-sheet" class="wrap rsheet">
+  <h2>Press ▶ and your players see the scene</h2>
+  <p class="sub">The run sheet runs the night with you: scenes you check over before they go up, the points you mean to land, every open thread, the fights, and the prep to read. The players' screen goes on a TV, a second monitor, or their own phones.</p>
+  <div class="rspair" aria-label="The run sheet and the players' screen at the same moment, from a real Call of Cthulhu session">
+    <figure><a href="/run-sheet/"><Img src="/img/rs-two-gm.jpg" alt="The GM's run sheet for Canticle of the End: two scenes live side by side, The British Fire and The Ladies' Fire, each with its own people" sizes="(max-width: 720px) calc(100vw - 32px), 600px" /></a><figcaption>Your side</figcaption></figure>
+    <figure><a href="/run-sheet/"><Img src="/img/rs-two-players.jpg" alt="The players' screen at the same moment, split in two: three PCs at the British Fire, three at the Ladies' Fire" sizes="(max-width: 720px) calc(100vw - 32px), 540px" /></a><figcaption>Their screen</figcaption></figure>
+  </div>
+  <p class="more"><a href="/run-sheet/">See a whole night on the run sheet</a></p>
 </section>
 
 <section id="sheets" class="wrap sheets">

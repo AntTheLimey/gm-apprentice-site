@@ -116,6 +116,7 @@ export default defineConfig({
         { label: 'Works with', link: '/works-with/' },
         { label: 'Where the AI stops', link: '/where-the-ai-stops/' },
         { label: 'Character sheets', link: '/sheets/' },
+        { label: 'The run sheet', link: '/run-sheet/' },
         { label: 'Gallery', link: '/gallery/' },
         { label: 'Support', link: '/support/' },
         { label: 'Privacy', link: '/privacy/' },
