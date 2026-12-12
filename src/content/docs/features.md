@@ -1,7 +1,7 @@
 ---
 title: Everything it does
 description: "Every GM-Apprentice feature in one line each: campaign notes, session prep, help at the table, recaps and a players' website."
-checkedAgainst: "1.12.98"
+checkedAgainst: "1.14.0"
 head:
   - tag: title
     content: "Every feature for tabletop RPG game masters | GM-Apprentice"
@@ -69,6 +69,7 @@ can go in [your own rulebook files](/tutorials/your-own-books/).
 | Changes the site's look: five genre styles, your own colours and fonts, light and dark, a banner for the front page. [Tutorial](/tutorials/change-the-look/) | `publish-site` |
 | Draws portraits and pictures of places and scenes, checks each one and redraws the bad ones. No extra cost on a ChatGPT plan through Codex, or paid on your own Google key within limits you set. [Tutorial](/tutorials/add-pictures/) | `campaign-organizer` |
 | Gives each handout a page laid out to print, in one of nine looks or your own, shows it once the players find it, and lists them all on one page. [Tutorial](/tutorials/handouts/) | `publish-site` |
+| Files your maps by the place they show. Each place's page lists its maps, a Gazetteer page lists them all, and a map opens full screen to pan and zoom, interactive ones too. A GM copy, or a see-through GM layer, never reaches the players. [On the run sheet](/run-sheet/#maps) | `publish-site` |
 | Puts a small preview card on every link, and a Connections section on each page showing who is tied to whom, as a tree, a web or cards. [Tutorial](/tutorials/connections/) | `publish-site` |
 
 ## Not yet
