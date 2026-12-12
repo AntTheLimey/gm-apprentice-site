@@ -62,15 +62,9 @@ The GM pastes in what they scribbled during the game:
 > - end: edda asks brannoc to take the list back up the pass and put the
 >   names right
 
-It drafts the whole lot and shows it before writing anything:
-
-> [!apprentice]
->
-> Session 5's wrap-up is drafted and the dry run came back clean: 21
-> blocks, no errors, no warnings. **Nothing is written to the vault yet.**
-> Here's what would go in.
->
-> [...]
+It stops first only for what the notes can't settle. Once the GM has
+answered and its dry run comes back clean, it writes the whole lot and
+then reports what went in.
 
 First, the recap the players will read, built from those notes and the
 ones taken during play. As it ends up in the vault, after the GM's
@@ -99,8 +93,9 @@ answers below:
 > When it was done, Edda asked [[Brannoc Hale]] to take the list back up
 > the pass and put the names right.
 
-Then everything else it would change (the character sheets, three new
-notes, the timeline and more), and the questions only the GM can answer:
+It also updates the character sheets, adds three new notes, extends the
+timeline and more. Before any of that, it asks the questions only the GM
+can answer:
 
 > [!apprentice]
 >
