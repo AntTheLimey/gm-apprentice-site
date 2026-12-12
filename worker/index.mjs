@@ -4,16 +4,22 @@
 // blog.gmapprentice.com/x -> gmapprentice.com/blog/x
 // gm-apprentice.antthelimey.workers.dev/x -> gmapprentice.com/x (the old address;
 // branch previews live on <branch>-gm-apprentice... and are served, not redirected)
+// http://anything/x       -> https://anything/x (not localhost)
 const APEX = 'gmapprentice.com';
 const OLD_HOST = 'gm-apprentice.antthelimey.workers.dev';
 
+// Plain http on any public host -> https (Google listed the http copies as duplicates of the
+// https pages: "Alternate page with proper canonical tag"). Local dev stays on http.
+const LOCAL = new Set(['localhost', '127.0.0.1', '[::1]']);
+
 export function redirectFor(url) {
-  const { hostname, pathname, search } = new URL(url);
+  const { protocol, host, hostname, pathname, search } = new URL(url);
   if (hostname === `www.${APEX}` || hostname === OLD_HOST) return `https://${APEX}${pathname}${search}`;
   if (hostname === `blog.${APEX}`) {
     const path = pathname === '/blog' || pathname.startsWith('/blog/') ? pathname : `/blog${pathname}`;
     return `https://${APEX}${path}${search}`;
   }
+  if (protocol === 'http:' && !LOCAL.has(hostname)) return `https://${host}${pathname}${search}`;
   return null;
 }
 
