@@ -27,6 +27,23 @@ test('the old workers.dev address goes to the bare domain, keeping path and quer
   assert.equal(redirectFor('https://gm-apprentice.antthelimey.workers.dev/tutorials/?a=1'), 'https://gmapprentice.com/tutorials/?a=1');
 });
 
+test('plain http goes to https on the same host, keeping path and query', () => {
+  assert.equal(redirectFor('http://gmapprentice.com/gallery/'), 'https://gmapprentice.com/gallery/');
+  assert.equal(redirectFor('http://gmapprentice.com/tutorials/?a=1'), 'https://gmapprentice.com/tutorials/?a=1');
+  assert.equal(redirectFor('http://some-branch-gm-apprentice.antthelimey.workers.dev/x/'), 'https://some-branch-gm-apprentice.antthelimey.workers.dev/x/');
+});
+
+test('http on www, blog and the old address goes straight to https on the bare domain', () => {
+  assert.equal(redirectFor('http://www.gmapprentice.com/x/'), 'https://gmapprentice.com/x/');
+  assert.equal(redirectFor('http://blog.gmapprentice.com/'), 'https://gmapprentice.com/blog/');
+  assert.equal(redirectFor('http://gm-apprentice.antthelimey.workers.dev/'), 'https://gmapprentice.com/');
+});
+
+test('local dev stays on http', () => {
+  assert.equal(redirectFor('http://localhost:8787/'), null);
+  assert.equal(redirectFor('http://127.0.0.1:4321/x/'), null);
+});
+
 test('/raven/ relays to PostHog: scripts and config to the assets host, events to the API host', () => {
   assert.equal(relayTarget('https://gmapprentice.com/raven/static/array.js'), 'https://us-assets.i.posthog.com/static/array.js');
   assert.equal(relayTarget('https://gmapprentice.com/raven/array/phc_x/config.js'), 'https://us-assets.i.posthog.com/array/phc_x/config.js');
